@@ -216,12 +216,18 @@
     padding-block: var(--space-md) 0;
   }
   .board {
-    /* 23 tiles + gaps fill the column, capped so tiles stay legible */
-    --cw: clamp(11px, calc((100vw - 80px) / 23), 24px);
+    /* --cols (set by the script: one row of 23 wide, two rows of 12 on phones)
+       tiles + gaps fill the width, capped so tiles don't get huge */
+    --cols: 23;
+    --cw: clamp(11px, calc((100vw - 40px - var(--cols) * 2px) / var(--cols)), 34px);
     --ch: calc(var(--cw) * 1.5);
     max-width: 100%;
   }
-  .board-row { display: flex; gap: 2px; }
+  .board-row {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cw));
+    gap: 4px 2px;
+  }
   .flap {
     position: relative;
     width: var(--cw);
@@ -231,7 +237,7 @@
     color: var(--flap-fg);
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: calc(var(--cw) * 0.95);
+    font-size: calc(var(--cw) * 1.12);
     perspective: 200px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     flex-shrink: 0;
@@ -1092,21 +1098,29 @@
   }
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { render(END); stage.classList.add('done'); }
-  else play();
+  else if ('IntersectionObserver' in window) {
+    // Play each time the compass scrolls into view (including on load)
+    new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) play();
+    }, { threshold: 0.5 }).observe(stage);
+  } else play();
   stage.addEventListener('click', play);
 })();
 </script>
 
 <script>
-/* Split-flap tagline. One row of tiles; each message is centered on the board,
-   so "ON" lands somewhere new each time. Every tile flips through the alphabet
-   to its next letter, the O and N tiles always take a full spin, and the teal
-   highlight steps across one tile at a time to the new "ON". */
+/* Split-flap tagline. One row of tiles on wide screens; on phones two rows
+   ("FOCUSED ON" / "WHAT MATTERS") so the tiles can be bigger. Each row is
+   centered, so "ON" lands somewhere new each time. Every tile flips through the
+   alphabet to its next letter, the O and N tiles always take a full spin, and
+   the teal highlight steps across one tile at a time to the new "ON". */
 (function () {
   const row = document.getElementById('boardRow');
   if (!row) return;
   const lines = [['ALWAYS', 'POINT'], ['FOREVER', 'YOUR SIDE'], ['FOCUSED', 'WHAT MATTERS'], ['BUILDING', 'TRUST']];
-  const W = Math.max(...lines.map(([l, r]) => l.length + r.length + 4));
+  const narrowMq = window.matchMedia('(max-width: 600px)');
+  const rowsOf = ([l, r]) => narrowMq.matches ? [l + ' ON', r] : [l + ' ON ' + r];
+  let W;
   const SEQ = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const STEP = 55, SHIFT = 170;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1119,7 +1133,14 @@
     c.ftH.style.visibility = c.fbH.style.visibility = 'hidden';
     row.appendChild(el); return c;
   }
-  const cells = Array.from({ length: W }, makeCell);
+  let cells = [];
+  function build() {
+    W = Math.max(...lines.flatMap(rowsOf).map(s => s.length));
+    row.parentNode.style.setProperty('--cols', W);
+    row.replaceChildren();
+    cells = Array.from({ length: W * rowsOf(lines[0]).length }, makeCell);
+  }
+  build();
   const show = (c, ch) => { c.top.textContent = c.bot.textContent = ch; c.ch = ch; };
 
   async function flipOnce(c, next) {
@@ -1143,9 +1164,11 @@
     }
   }
 
-  const layout = ([l, r]) => {
-    const text = l + ' ON ' + r, start = Math.floor((W - text.length) / 2);
-    return { text: ' '.repeat(start) + text + ' '.repeat(W - start - text.length), on: start + l.length + 1 };
+  // Rows centered and joined into one string; "ON" is always in the first row
+  const layout = line => {
+    const pad = s => { const start = Math.floor((W - s.length) / 2); return ' '.repeat(start) + s + ' '.repeat(W - start - s.length); };
+    const rows = rowsOf(line);
+    return { text: rows.map(pad).join(''), on: Math.floor((W - rows[0].length) / 2) + line[0].length + 1 };
   };
 
   let hl = -1, shiftTimer = null;
@@ -1171,6 +1194,7 @@
 
   let n = 0;
   setLine(0, true);
+  narrowMq.addEventListener('change', () => { build(); hl = -1; setLine(n, true); });
   // Start flipping once the board is in view and the compass intro (~5.8s) is done,
   // so the two animations never run at the same time
   const startCycle = () => setInterval(() => { n = (n + 1) % lines.length; setLine(n); }, 4500);
