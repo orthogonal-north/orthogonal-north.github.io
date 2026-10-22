@@ -156,6 +156,30 @@
     transition: color 0.2s;
   }
   nav a:hover, nav a:focus-visible { color: var(--accent); }
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    padding: 8px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--fg);
+    transition: transform 0.25s, opacity 0.2s;
+  }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
   /* ── HERO ── */
   .hero {
@@ -600,11 +624,32 @@
 
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
+    nav .inner { column-gap: 0.5rem; }
+    .nav-toggle { display: flex; flex-shrink: 0; }
+    nav ul {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      gap: 0;
+    }
+    nav.open ul { display: flex; }
+    nav ul a {
+      display: block;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      border-top: 1px solid var(--border);
+    }
     .hero {
       grid-template-columns: 1fr;
-      padding-block: var(--space-lg) var(--space-md);
+      gap: var(--space-sm);
+      padding-block: var(--space-sm) var(--space-md);
     }
     .hero-graphic-wrap { order: -1; }
+    /* Tagline sits right under the headline on phones */
+    .hero-copy { display: flex; flex-direction: column; }
+    .hero-copy .board { order: 1; margin-top: var(--space-sm); }
+    .hero-copy .hero-sub { order: 2; }
+    .hero-copy .hero-cta { order: 3; align-self: flex-start; }
     .compass-stage { min-height: 260px; }
     .about-grid { grid-template-columns: 1fr; }
     .audience-grid { grid-template-columns: 1fr; }
@@ -612,6 +657,11 @@
     .product-section .inner { grid-template-columns: 1fr; }
     .product-shots { order: -1; }
     .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 400px) {
+    .logo { font-size: 1rem; }
+    .logo-mark { width: 28px; height: 28px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -636,7 +686,10 @@
       </svg>
       <span><span class="logo-on">O</span>rthogonal <span class="logo-on">N</span>orth</span>
     </a>
-    <ul>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navMenu">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -647,7 +700,7 @@
 <!-- ── HERO ── -->
 <div class="inner">
   <div class="hero">
-    <div>
+    <div class="hero-copy">
       <h1>Building technology<br>that points <span>true north.</span></h1>
       <p class="hero-sub">Orthogonal North builds software that helps young people navigate the digital world with confidence and integrity, and gives teachers the tools to guide them. The goal: smarter, more empowered, civically minded people.</p>
 
@@ -821,6 +874,18 @@
       }
     });
   });
+
+  // Mobile menu: hamburger toggles the nav links; picking a link or Escape closes it
+  const nav = document.querySelector('nav');
+  const navToggle = document.getElementById('navToggle');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.querySelectorAll('#navMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   /*
    * CONTACT FORM SETUP
