@@ -528,6 +528,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
+    padding-top: calc(var(--space-md) + 1px);   /* line up with the form card's padding + border */
   }
   .contact-info p { margin-top: 0; }
   .form-card {
@@ -657,6 +658,7 @@
     .product-section .inner { grid-template-columns: 1fr; }
     .product-shots { order: -1; }
     .contact-grid { grid-template-columns: 1fr; }
+    .contact-info { padding-top: 0; }
   }
 
   @media (max-width: 400px) {
