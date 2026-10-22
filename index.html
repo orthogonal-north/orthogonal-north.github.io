@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Orthogonal North LLC builds software that helps young people navigate the digital world with confidence, and gives teachers the tools to guide them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Orthogonal North</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+  /* Orthogonal North — geometric precision, navigational clarity */
+  :root {
+    --bg: #f7f8fa;
+    --bg-alt: #eef0f4;
+    --fg: #1a2332;
+    --fg-muted: #5a6478;
+    --accent: #0097a7;
+    --accent-glow: #00bcd4;
+    --surface: #ffffff;
+    --border: #d8dce4;
+    --success: #2e7d58;
+    --on-color: #00e5ff;
+    --accent-deep: #00707c;
+    --rose-minor: #9ccfd6;
+    --rose-minor-b: #c8e5e9;
+    --flap-bg: #1d2531;
+    --flap-bg-lo: #161d27;
+    --flap-fg: #f4f1e6;
+    --flap-seam: #0b0f15;
+
+    --font-display: 'Syne', system-ui, sans-serif;
+    --font-body: 'Work Sans', system-ui, sans-serif;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 6rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1419;
+      --bg-alt: #151c24;
+      --fg: #e4e7ec;
+      --fg-muted: #8a94a6;
+      --accent: #26c6da;
+      --accent-glow: #00e5ff;
+      --surface: #1a2230;
+      --border: #2a3444;
+      --success: #4caf7a;
+      --on-color: #00e5ff;
+      --accent-deep: #138a99;
+      --rose-minor: #2c5c66;
+      --rose-minor-b: #1f414a;
+    --flap-bg: #222c3a;
+    --flap-bg-lo: #1a2230;
+    --flap-fg: #f4f1e6;
+    --flap-seam: #06090d;
+      --flap-bg: #222c3a;
+      --flap-bg-lo: #1a2230;
+      --flap-fg: #f4f1e6;
+      --flap-seam: #06090d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1419;
+    --bg-alt: #151c24;
+    --fg: #e4e7ec;
+    --fg-muted: #8a94a6;
+    --accent: #26c6da;
+    --accent-glow: #00e5ff;
+    --surface: #1a2230;
+    --border: #2a3444;
+    --success: #4caf7a;
+    --on-color: #00e5ff;
+    --accent-deep: #138a99;
+    --rose-minor: #2c5c66;
+    --rose-minor-b: #1f414a;
+    color-scheme: dark;
+  }
+
+  * { margin: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--bg);
+  }
+
+  .inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding-block: var(--space-sm);
+  }
+  nav .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--fg);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .logo-on { color: var(--accent); }
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--space-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  nav a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    padding-block: var(--space-xl) var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+    color: var(--fg);
+  }
+  .hero h1 span {
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: var(--space-sm);
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+    max-width: 42ch;
+    line-height: 1.7;
+  }
+
+  /* ── TAGLINE: split-flap departures board; "ON" is fixed, the words flip ── */
+  .board {
+    --cw: clamp(12px, calc((100vw - 140px) / 52), 19px);
+    --ch: calc(var(--cw) * 1.5);
+    margin-top: var(--space-md);
+    max-width: 100%;
+  }
+  .board-row { display: flex; gap: 2px; }
+  .flap {
+    position: relative;
+    width: var(--cw);
+    height: var(--ch);
+    border-radius: 3px;
+    background: var(--flap-bg);
+    color: var(--flap-fg);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: calc(var(--cw) * 0.95);
+    perspective: 200px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+  .flap.hl { color: #fff; font-weight: 700; }
+  .flap.hl .half.top { background: var(--accent); }
+  .flap.hl .half.bot { background: var(--accent-deep); }
+  .half { transition: background-color 0.18s ease; }
+  .flap::after {                       /* the hinge seam */
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: var(--flap-seam);
+    opacity: 0.7;
+    z-index: 5;
+  }
+  .half {
+    position: absolute;
+    left: 0; right: 0;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+  }
+  .half > span {
+    display: block;
+    height: var(--ch);
+    line-height: var(--ch);
+    text-align: center;
+  }
+  .half.top { top: 0; border-radius: 3px 3px 0 0; background: var(--flap-bg); transform-origin: 50% 100%; }
+  .half.bot { bottom: 0; border-radius: 0 0 3px 3px; background: var(--flap-bg-lo); transform-origin: 50% 0; }
+  .half.bot > span { transform: translateY(-50%); }
+  .half.flip-top { z-index: 3; }
+  .half.flip-bot { z-index: 3; transform: rotateX(90deg); }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-md);
+    padding: 0.85rem 1.8rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover {
+    background: var(--accent-glow);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  /* ── COMPASS ROSE ANIMATION (true 3D projection, drawn in SVG) ── */
+  .compass-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 340px;
+    cursor: pointer;
+  }
+  .compass-svg { width: min(380px, 100%); height: auto; display: block; overflow: visible; }
+  .rose-major-a { fill: var(--accent); }
+  .rose-major-b { fill: var(--accent-deep); }
+  .rose-minor-a { fill: var(--rose-minor); }
+  .rose-minor-b { fill: var(--rose-minor-b); }
+  .rose-ring { fill: none; stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 1.2; }
+  .rose-ring.thin { stroke-opacity: 0.18; stroke-width: 0.8; }
+  .rose-tick { stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 1; }
+  .rose-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    fill: var(--fg-muted);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .rose-label.n { fill: var(--accent); font-weight: 800; }
+  .rise-plane { fill: var(--accent); fill-opacity: 0.08; }
+  .rise-line { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+  .vector { stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; }
+  .vector-head { fill: var(--accent); }
+  .right-angle { fill: none; stroke: var(--accent); stroke-opacity: 0.6; stroke-width: 1; }
+  .apex-dot { fill: var(--accent); }
+  .apex-glow { fill: var(--accent-glow); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding-block: var(--space-xl);
+  }
+  .section-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: var(--space-xs);
+  }
+  section h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    letter-spacing: 0em;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+  section p {
+    color: var(--fg-muted);
+    max-width: 60ch;
+    margin-top: var(--space-sm);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .about-card .icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .about-card p {
+    font-size: 0.92rem;
+    margin-top: 0;
+    color: var(--fg-muted);
+    line-height: 1.6;
+  }
+
+  /* ── AUDIENCE ── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  .audience-col {
+    border-top: 3px solid var(--accent);
+    padding-top: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .audience-tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .audience-col h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .audience-col p { margin-top: 0; }
+  .audience-close {
+    margin-top: var(--space-lg) !important;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    line-height: 1.35;
+    color: var(--fg) !important;
+    max-width: 32ch !important;
+    text-wrap: balance;
+  }
+  .audience-close span { color: var(--accent); }
+
+  /* ── PRODUCT ── */
+  .product-section {
+    background: var(--bg-alt);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+  .product-section .inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .product-preview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  .product-preview .browser-bar {
+    display: flex;
+    gap: 6px;
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border);
+  }
+  .browser-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .browser-dot:first-child { background: #ff5f57; }
+  .browser-dot:nth-child(2) { background: #ffbd2e; }
+  .browser-dot:nth-child(3) { background: #28c840; }
+  .app-mock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+  }
+  .app-mock .mock-header {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+  .app-mock .mock-line {
+    height: 10px;
+    background: var(--border);
+    border-radius: 3px;
+  }
+  .app-mock .mock-line:nth-child(2) { width: 85%; }
+  .app-mock .mock-line:nth-child(3) { width: 70%; }
+  .app-mock .mock-line:nth-child(4) { width: 60%; }
+  .app-mock .mock-btn {
+    align-self: flex-start;
+    margin-top: var(--space-xs);
+    padding: 0.5rem 1.2rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-xs);
+    width: fit-content;
+  }
+  .product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: var(--space-sm);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .product-link:hover { gap: 0.7rem; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+    align-items: start;
+  }
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .contact-info p { margin-top: 0; }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-md);
+  }
+  .form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--fg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  input, textarea, select {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--fg);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  .submit-btn {
+    padding: 0.85rem 1.8rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    margin-top: var(--space-xs);
+  }
+  .submit-btn:hover {
+    background: var(--accent-glow);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-note {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    margin-top: 0.25rem;
+  }
+  .form-success {
+    display: none;
+    padding: var(--space-md);
+    text-align: center;
+  }
+  .form-success.show { display: block; }
+  .form-success .check-circle {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto var(--space-sm);
+  }
+  .form-success h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  .form-success p {
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding-block: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  footer .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-block: var(--space-lg) var(--space-md);
+    }
+    .hero-graphic-wrap { order: -1; }
+    .compass-stage { min-height: 260px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .board { --cw: min(19px, calc((100vw - 82px) / 24)); }
+    .product-section .inner { grid-template-columns: 1fr; }
+    .product-preview { order: -1; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-fill-mode: forwards !important;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- ── NAV ── -->
+<nav>
+  <div class="inner">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="16" cy="23" rx="13.5" ry="5.5" stroke="var(--accent)" stroke-width="1.4" opacity="0.6"/>
+        <polygon points="25,19.4 18.3,23 25,26.6 16,24 7,26.6 13.7,23 7,19.4 16,22" fill="var(--accent)" opacity="0.85"/>
+        <line x1="16" y1="23" x2="16" y2="8" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+        <polygon points="16,2.5 11.5,9.5 20.5,9.5" fill="var(--accent)"/>
+      </svg>
+      <span><span class="logo-on">O</span>rthogonal <span class="logo-on">N</span>orth</span>
+    </a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="inner">
+  <div class="hero">
+    <div>
+      <h1>Building technology<br>that points <span>true north.</span></h1>
+      <p class="hero-sub">Orthogonal North builds software that helps young people navigate the digital world with confidence and integrity, and gives teachers the tools to guide them. The goal: smarter, more empowered, civically minded people.</p>
+
+      <div class="board" role="text" aria-label="Always ON Point. Forever ON Your Side. Focused ON What Matters. Building ON Trust.">
+        <div class="board-row" id="boardRow" aria-hidden="true"></div>
+      </div>
+
+      <a href="#projects" class="hero-cta">See Our Work →</a>
+    </div>
+    <div class="hero-graphic-wrap">
+      <div class="compass-stage" id="compassStage" title="Click to replay" role="img" aria-label="A compass rose tilts back and turns 45 degrees; lines rise from north and south to form a right triangle, a vector rises from the center to its peak, and the triangle fades, leaving the vector pointing straight up.">
+        <svg class="compass-svg" id="roseSvg" viewBox="0 0 380 380"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="inner">
+    <div class="section-label">About</div>
+    <h2>Technology with a moral compass</h2>
+    <p>Orthogonal North is a technology studio founded on a simple belief: good citizenship now includes digital citizenship. We build tools that are thoughtful by design and responsible by default, for the students learning to find their way online and the teachers helping them do it.</p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 1L13.5 8H21L15 12.5L17 20L11 15.5L5 20L7 12.5L1 8H8.5L11 1Z" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Safety-first design</h3>
+        <p>Every product decision starts with user safety. We prioritize privacy, age-appropriate interactions, and transparent data practices.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="3" stroke="var(--accent)" stroke-width="1.5"/><path d="M7 11L10 14L15 8" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Evidence-based</h3>
+        <p>Our work draws on research in digital literacy, child development, and behavioral science to create genuinely effective tools.</p>
+      </div>
+      <div class="about-card">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="var(--accent)" stroke-width="1.5"/><path d="M11 6V11L14.5 13" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Long-term thinking</h3>
+        <p>We build for the future our kids will inherit. That means sustainable code, ethical monetization, and technology that ages well.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO WE BUILD FOR ── -->
+<section id="audience" class="audience">
+  <div class="inner">
+    <div class="section-label">Who we build for</div>
+    <h2>Students and the teachers who guide them</h2>
+    <div class="audience-grid">
+      <div class="audience-col">
+        <div class="audience-tag">Students</div>
+        <h3>Confident, capable digital citizens</h3>
+        <p>Kids learn to spot manipulation, protect their privacy, disagree respectfully, and think before they post, through practice rather than lectures.</p>
+      </div>
+      <div class="audience-col">
+        <div class="audience-tag">Teachers</div>
+        <h3>Empowered educators, not extra workload</h3>
+        <p>Teachers shouldn't need to be tech experts to teach digital citizenship. We design with the classroom in mind, so educators can bring these conversations into their lessons with confidence.</p>
+      </div>
+    </div>
+    <p class="audience-close">Together: smarter, more empowered, <span>civically minded</span> people, online and off.</p>
+  </div>
+</section>
+
+<!-- ── PRODUCT ── -->
+<section id="projects" class="product-section">
+  <div class="inner">
+    <div>
+      <div class="section-label">Projects</div>
+      <h2>Whicked Smaht</h2>
+      <div class="product-badge">
+        <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="var(--accent)"/></svg>
+        In Development
+      </div>
+      <p>A digital citizenry application that helps kids navigate the complexities of online interactions in a safe and positive way. Whicked Smaht teaches young people how to recognize manipulation, protect their privacy, communicate respectfully, and build healthy digital habits — through guided scenarios and real-world practice. It's built for classrooms as much as for kids, so teachers can make digital citizenship part of how they teach.</p>
+      <a href="https://whickedsmaht.azurewebsites.net/login" target="_blank" rel="noopener" class="product-link">Visit Whicked Smaht →</a>
+    </div>
+    <div class="product-preview">
+      <div class="browser-bar">
+        <span class="browser-dot"></span>
+        <span class="browser-dot"></span>
+        <span class="browser-dot"></span>
+      </div>
+      <div class="app-mock">
+        <div class="mock-header">Whicked Smaht</div>
+        <div class="mock-line"></div>
+        <div class="mock-line"></div>
+        <div class="mock-line"></div>
+        <div class="mock-btn">Start Learning →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="inner">
+    <div class="section-label">Contact</div>
+    <h2>Let's connect</h2>
+    <p>Have a question, partnership idea, or just want to say hello? Send a message and I'll get back to you.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:0.3rem">Orthogonal North LLC</h3>
+          <p style="font-size:0.92rem">Technology studio focused on building safe, effective software for the next generation.</p>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin-bottom:0.3rem">Response time</h3>
+          <p style="font-size:0.92rem">Messages typically answered within 1–2 business days.</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <label>
+            Name
+            <input type="text" id="fname" name="name" required placeholder="Your name" autocomplete="name">
+          </label>
+          <label>
+            Email
+            <input type="email" id="femail" name="email" required placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label>
+            Subject
+            <select id="fsubject" name="subject">
+              <option value="General inquiry">General inquiry</option>
+              <option value="Partnership">Partnership opportunity</option>
+              <option value="Whicked Smaht">Whicked Smaht feedback</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea id="fmessage" name="message" required placeholder="What would you like to discuss?"></textarea>
+          </label>
+          <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
+          <p class="form-note">Your email is kept private and never shared.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg class="check-circle" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26" stroke="var(--success)" stroke-width="2.5"/><path d="M18 28L25 35L38 21" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Message sent</h3>
+          <p>Thank you for reaching out. I'll get back to you soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="inner">
+    <span>© 2026 Orthogonal North LLC. All rights reserved.</span>
+    <span style="font-variant-numeric:tabular-nums">New York</span>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  /*
+   * CONTACT FORM SETUP
+   * ------------------
+   * To receive form submissions as emails without exposing your address,
+   * use one of these free services:
+   *
+   * OPTION A — Formspree (https://formspree.io)
+   *   1. Sign up, create a form, get your form ID (e.g. "xpzgabcd")
+   *   2. Replace FORM_ENDPOINT below with: https://formspree.io/f/xpzgabcd
+   *
+   * OPTION B — FormSubmit (https://formsubmit.co)
+   *   1. Replace FORM_ENDPOINT with: https://formsubmit.co/ajax/YOUR_EMAIL
+   *      (your email stays hidden from the page source after activation)
+   *
+   * OPTION C — Netlify Forms (if hosted on Netlify)
+   *   1. Add netlify attribute to the <form> tag
+   *   2. Netlify handles the rest automatically
+   */
+  const FORM_ENDPOINT = null; // Replace with your endpoint URL
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const form = document.getElementById('contactForm');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    if (FORM_ENDPOINT) {
+      const data = new FormData(form);
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(r => {
+        if (r.ok) showSuccess();
+        else {
+          btn.disabled = false;
+          btn.textContent = 'Send Message';
+        }
+      }).catch(() => {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      });
+    } else {
+      // Demo mode — shows success animation
+      setTimeout(showSuccess, 800);
+    }
+    return false;
+  }
+
+  function showSuccess() {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+</script>
+
+<script>
+/* Compass rose: flat → tilts back while turning 45° → lines rise from N and S
+   and meet above the center at a right angle, pointing straight up. */
+(function () {
+  const svg = document.getElementById('roseSvg');
+  const stage = document.getElementById('compassStage');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 120, D = 4.5;                 // radius in px, camera distance in radii
+  const mk = (tag, cls, parent = svg) => {
+    const e = document.createElementNS(NS, tag);
+    if (cls) e.setAttribute('class', cls);
+    parent.appendChild(e); return e;
+  };
+  const root = mk('g');
+
+  // Geometry (unit radius, local frame: +y = north, +z = up off the face)
+  const arms = [];
+  for (let i = 0; i < 8; i++) {
+    const a = Math.PI / 2 - i * Math.PI / 4, major = i % 2 === 0;
+    arms.push({ a, major, L: major ? 1 : 0.6, w: major ? 0.17 : 0.11 });
+  }
+  const ringOuter = mk('polygon', 'rose-ring', root);
+  const ringInner = mk('polygon', 'rose-ring thin', root);
+  const ticks = [];
+  for (let i = 0; i < 72; i++) ticks.push(mk('line', 'rose-tick', root));
+  const armEls = [];
+  [...arms.filter(x => !x.major), ...arms.filter(x => x.major)].forEach(arm => {
+    const t = arm.major ? 'major' : 'minor';
+    armEls.push({ arm, l: mk('polygon', 'rose-' + t + '-a', root), r: mk('polygon', 'rose-' + t + '-b', root) });
+  });
+  const labels = ['N', 'E', 'S', 'W'].map((txt, i) => {
+    const el = mk('text', 'rose-label' + (i === 0 ? ' n' : ''), root);
+    el.textContent = txt; return { el, a: Math.PI / 2 - i * Math.PI / 2 };
+  });
+  const plane = mk('polygon', 'rise-plane');
+  const rightAngle = mk('polyline', 'right-angle');
+  const lineN = mk('line', 'rise-line');
+  const lineS = mk('line', 'rise-line');
+  const glow = mk('circle', 'apex-glow');
+  const vec = mk('line', 'vector');
+  const vecHead = mk('polygon', 'vector-head');
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const out = t => 1 - Math.pow(1 - t, 3);
+  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+
+  let ph, th, k, cx, cy;
+  function P(x, y, z) {
+    const c = Math.cos(th), s = Math.sin(th);
+    const X = x * c + y * s, Y = -x * s + y * c;          // turn clockwise
+    const cp = Math.cos(ph), sp = Math.sin(ph);
+    const Y2 = Y * cp + z * sp, Z2 = -Y * sp + z * cp;    // tip back
+    const f = D / (D - Z2);
+    return [cx + X * f * R * k, cy - Y2 * f * R * k, f];
+  }
+  const pts = arr => arr.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const setLine = (el, a, b) => { el.setAttribute('x1', a[0]); el.setAttribute('y1', a[1]); el.setAttribute('x2', b[0]); el.setAttribute('y2', b[1]); };
+  const circ = r => { const o = []; for (let i = 0; i < 96; i++) { const a = i / 96 * 2 * Math.PI; o.push(P(r * Math.cos(a), r * Math.sin(a), 0)); } return o; };
+
+  function render(ms) {
+    const intro = out(seg(ms, 0, 800));
+    const tilt = ease(seg(ms, 700, 2700));
+    const rise = out(seg(ms, 2500, 3900));
+
+    ph = tilt * 66 * Math.PI / 180;
+    th = tilt * Math.PI / 4;
+    k = 0.9 + 0.1 * intro;
+    cx = 190; cy = 185 + tilt * 50;
+    root.setAttribute('opacity', intro);
+
+    ringOuter.setAttribute('points', pts(circ(0.86)));
+    ringInner.setAttribute('points', pts(circ(0.8)));
+    ticks.forEach((el, i) => {
+      const a = i / 72 * 2 * Math.PI, len = i % 9 === 0 ? 0.08 : 0.04;
+      setLine(el, P(0.86 * Math.cos(a), 0.86 * Math.sin(a), 0), P((0.86 + len) * Math.cos(a), (0.86 + len) * Math.sin(a), 0));
+    });
+    armEls.forEach(({ arm, l, r }) => {
+      const tip = P(arm.L * Math.cos(arm.a), arm.L * Math.sin(arm.a), 0);
+      const o = P(0, 0, 0);
+      const bl = P(arm.w * Math.cos(arm.a + Math.PI / 4), arm.w * Math.sin(arm.a + Math.PI / 4), 0);
+      const br = P(arm.w * Math.cos(arm.a - Math.PI / 4), arm.w * Math.sin(arm.a - Math.PI / 4), 0);
+      l.setAttribute('points', pts([o, tip, bl]));
+      r.setAttribute('points', pts([o, tip, br]));
+    });
+    // Cardinal letters ride along with the rose, then fade as it tips back
+    const labelFade = 1 - seg(ms, 900, 2300);
+    labels.forEach(({ el, a }) => {
+      const p = P(1.13 * Math.cos(a), 1.13 * Math.sin(a), 0);
+      el.setAttribute('x', p[0]); el.setAttribute('y', p[1]);
+      el.setAttribute('font-size', (15 * p[2] * k).toFixed(1));
+      el.setAttribute('opacity', labelFade);
+    });
+
+    // Lines rising from N (0,1,0) and S (0,-1,0) toward apex (0,0,1): they meet at 90°
+    const n0 = P(0, 1, 0), s0 = P(0, -1, 0), top = P(0, 0, 1), o = P(0, 0, 0);
+    const nT = P(0, 1 - rise, rise), sT = P(0, -1 + rise, rise);
+    // After the triangle closes: a vector rises from the center to its apex,
+    // then the triangle fades away and the vector stands alone.
+    const fade = 1 - seg(ms, 4600, 5400);
+    const vis = rise > 0 ? fade : 0;
+    [lineN, lineS].forEach(e => e.setAttribute('opacity', vis));
+    setLine(lineN, n0, nT); setLine(lineS, s0, sT);
+    plane.setAttribute('points', pts([n0, nT, sT, s0]));
+    plane.setAttribute('opacity', rise * fade);
+
+    const q = 0.12;
+    rightAngle.setAttribute('points', pts([P(0, q, 1 - q), P(0, 0, 1 - 2 * q), P(0, -q, 1 - q)]));
+    rightAngle.setAttribute('opacity', seg(ms, 3800, 4100) * fade);
+
+    const g = out(seg(ms, 3950, 4700));
+    if (g > 0.001) {
+      const tip = P(0, 0, g);
+      let dx = tip[0] - o[0], dy = tip[1] - o[1];
+      const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+      const hl = Math.min(14, len), hw = hl * 0.45;
+      const base = [tip[0] - dx * hl, tip[1] - dy * hl];
+      setLine(vec, o, [tip[0] - dx * hl * 0.6, tip[1] - dy * hl * 0.6]);
+      vecHead.setAttribute('points', pts([tip, [base[0] - dy * hw, base[1] + dx * hw], [base[0] + dy * hw, base[1] - dx * hw]]));
+      vec.setAttribute('opacity', 1); vecHead.setAttribute('opacity', 1);
+    } else { vec.setAttribute('opacity', 0); vecHead.setAttribute('opacity', 0); }
+
+    const flash = seg(ms, 4650, 5600);
+    glow.setAttribute('cx', top[0]); glow.setAttribute('cy', top[1]);
+    glow.setAttribute('r', 4 + 26 * flash);
+    glow.setAttribute('opacity', flash > 0 ? 0.45 * (1 - flash) : 0);
+  }
+
+  const END = 5800;
+  let start = null, raf = null;
+  function frame(now) {
+    if (start === null) start = now;
+    const ms = now - start;
+    render(Math.min(ms, END));
+    if (ms < END) raf = requestAnimationFrame(frame);
+    else stage.classList.add('done');
+  }
+  function play() {
+    cancelAnimationFrame(raf); start = null; stage.classList.remove('done');
+    raf = requestAnimationFrame(frame);
+  }
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { render(END); stage.classList.add('done'); }
+  else play();
+  stage.addEventListener('click', play);
+})();
+</script>
+
+<script>
+/* Split-flap tagline. One row of tiles; each message is centered on the board,
+   so "ON" lands somewhere new each time. Every tile flips through the alphabet
+   to its next letter, the O and N tiles always take a full spin, and the teal
+   highlight steps across one tile at a time to the new "ON". */
+(function () {
+  const row = document.getElementById('boardRow');
+  if (!row) return;
+  const lines = [['ALWAYS', 'POINT'], ['FOREVER', 'YOUR SIDE'], ['FOCUSED', 'WHAT MATTERS'], ['BUILDING', 'TRUST']];
+  const W = Math.max(...lines.map(([l, r]) => l.length + r.length + 4));
+  const SEQ = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const STEP = 55, SHIFT = 170;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function makeCell() {
+    const el = document.createElement('span'); el.className = 'flap';
+    const part = cls => { const h = document.createElement('span'); h.className = 'half ' + cls; const t = document.createElement('span'); h.appendChild(t); el.appendChild(h); return t; };
+    const c = { el, top: part('top'), bot: part('bot'), ft: part('top flip-top'), fb: part('bot flip-bot'), ch: ' ', busy: null };
+    c.ftH = c.ft.parentNode; c.fbH = c.fb.parentNode;
+    c.ftH.style.visibility = c.fbH.style.visibility = 'hidden';
+    row.appendChild(el); return c;
+  }
+  const cells = Array.from({ length: W }, makeCell);
+  const show = (c, ch) => { c.top.textContent = c.bot.textContent = ch; c.ch = ch; };
+
+  async function flipOnce(c, next) {
+    const prev = c.ch;
+    c.top.textContent = next; c.ft.textContent = prev;
+    c.bot.textContent = prev; c.fb.textContent = next;
+    c.ftH.style.visibility = c.fbH.style.visibility = 'visible';
+    await c.ftH.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }], { duration: STEP / 2, easing: 'ease-in', fill: 'forwards' }).finished;
+    await c.fbH.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }], { duration: STEP / 2, easing: 'ease-out', fill: 'forwards' }).finished;
+    c.bot.textContent = next; c.ch = next;
+    c.ftH.style.visibility = c.fbH.style.visibility = 'hidden';
+  }
+  async function flipTo(c, target, delay, fullSpin) {
+    if (c.ch === target && !fullSpin) return;
+    const token = {}; c.busy = token;
+    await new Promise(r => setTimeout(r, delay));
+    let i = SEQ.indexOf(c.ch), steps = 0;
+    while (c.busy === token && (c.ch !== target || (fullSpin && steps === 0))) {
+      i = (i + 1) % SEQ.length; steps++;
+      await flipOnce(c, SEQ[i]);
+    }
+  }
+
+  const layout = ([l, r]) => {
+    const text = l + ' ON ' + r, start = Math.floor((W - text.length) / 2);
+    return { text: ' '.repeat(start) + text + ' '.repeat(W - start - text.length), on: start + l.length + 1 };
+  };
+
+  let hl = -1, shiftTimer = null;
+  const paint = pos => cells.forEach((c, i) => c.el.classList.toggle('hl', i === pos || i === pos + 1));
+  function moveHighlight(to, instant) {
+    clearInterval(shiftTimer);
+    if (instant || reduce || hl < 0) { hl = to; paint(hl); return; }
+    shiftTimer = setInterval(() => {
+      if (hl === to) { clearInterval(shiftTimer); return; }
+      hl += hl < to ? 1 : -1; paint(hl);
+    }, SHIFT);
+  }
+
+  function setLine(n, instant) {
+    const { text, on } = layout(lines[n]);
+    moveHighlight(on, instant);
+    cells.forEach((c, i) => {
+      if (instant || reduce) { c.busy = null; show(c, text[i]); return; }
+      const isOn = i === on || i === on + 1;
+      flipTo(c, text[i], i * 30 + Math.random() * 40, isOn);
+    });
+  }
+
+  let n = 0;
+  setLine(0, true);
+  setInterval(() => { n = (n + 1) % lines.length; setLine(n); }, 4500);
+})();
+</script>
+</body>
+</html>
