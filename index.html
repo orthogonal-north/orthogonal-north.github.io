@@ -414,21 +414,42 @@
     gap: var(--space-lg);
     align-items: center;
   }
-  .product-preview {
+  /* Desktop screenshot in a browser frame, phone screenshot overlapping its corner */
+  .product-shots {
+    position: relative;
+    padding: 0 9% 12% 0;
+  }
+  .shot-browser {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: var(--space-md);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px -20px rgba(6, 12, 24, 0.45);
   }
-  .product-preview .browser-bar {
+  .shot-browser .browser-bar {
     display: flex;
     gap: 6px;
-    padding-bottom: var(--space-sm);
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
   }
+  .shot-browser img,
+  .shot-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 27%;
+    padding: 5px;
+    border-radius: 20px;
+    background: #05070c;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 44px -12px rgba(6, 12, 24, 0.6);
+  }
+  .shot-phone img { border-radius: 15px; }
   .browser-dot {
     width: 10px;
     height: 10px;
@@ -438,36 +459,6 @@
   .browser-dot:first-child { background: #ff5f57; }
   .browser-dot:nth-child(2) { background: #ffbd2e; }
   .browser-dot:nth-child(3) { background: #28c840; }
-  .app-mock {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    padding: var(--space-sm);
-  }
-  .app-mock .mock-header {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--accent);
-  }
-  .app-mock .mock-line {
-    height: 10px;
-    background: var(--border);
-    border-radius: 3px;
-  }
-  .app-mock .mock-line:nth-child(2) { width: 85%; }
-  .app-mock .mock-line:nth-child(3) { width: 70%; }
-  .app-mock .mock-line:nth-child(4) { width: 60%; }
-  .app-mock .mock-btn {
-    align-self: flex-start;
-    margin-top: var(--space-xs);
-    padding: 0.5rem 1.2rem;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
   .product-badge {
     display: inline-flex;
     align-items: center;
@@ -619,7 +610,7 @@
     .audience-grid { grid-template-columns: 1fr; }
     .board { --cw: min(19px, calc((100vw - 82px) / 24)); }
     .product-section .inner { grid-template-columns: 1fr; }
-    .product-preview { order: -1; }
+    .product-shots { order: -1; }
     .contact-grid { grid-template-columns: 1fr; }
   }
 
@@ -741,19 +732,18 @@
       <p>A digital citizenry application that helps kids navigate the complexities of online interactions in a safe and positive way. Whicked Smaht teaches young people how to recognize manipulation, protect their privacy, communicate respectfully, and build healthy digital habits — through guided scenarios and real-world practice. It's built for classrooms as much as for kids, so teachers can make digital citizenship part of how they teach.</p>
       <a href="https://whickedsmaht.azurewebsites.net/login" target="_blank" rel="noopener" class="product-link">Visit Whicked Smaht →</a>
     </div>
-    <div class="product-preview">
-      <div class="browser-bar">
-        <span class="browser-dot"></span>
-        <span class="browser-dot"></span>
-        <span class="browser-dot"></span>
-      </div>
-      <div class="app-mock">
-        <div class="mock-header">Whicked Smaht</div>
-        <div class="mock-line"></div>
-        <div class="mock-line"></div>
-        <div class="mock-line"></div>
-        <div class="mock-btn">Start Learning →</div>
-      </div>
+    <div class="product-shots">
+      <figure class="shot-browser">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+        </div>
+        <img src="images/whicked-smaht-reply.webp" width="1300" height="909" loading="lazy" alt="Whicked Smaht feed: a video post with comments, and the student choosing how to reply from options ranging from kind to unkind.">
+      </figure>
+      <figure class="shot-phone">
+        <img src="images/whicked-smaht-mobile.webp" width="378" height="816" loading="lazy" alt="Whicked Smaht on a phone: a flight simulator for the internet, where students practice spotting scams, rage bait, and misinformation.">
+      </figure>
     </div>
   </div>
 </section>
