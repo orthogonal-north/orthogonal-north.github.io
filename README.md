@@ -23,8 +23,4 @@ Settings → Pages → Deploy from a branch → `main` / root. To use a custom d
 
 ## Contact form
 
-The form posts to a third-party form service, so your email address never appears in the page source. Until it's connected, the form runs in demo mode and only shows the success message.
-
-1. Create a form at [Formspree](https://formspree.io) (free tier) and copy its endpoint, e.g. `https://formspree.io/f/abcdwxyz`.
-2. In `index.html`, set `const FORM_ENDPOINT = 'https://formspree.io/f/abcdwxyz';`.
-3. Submit a test message and confirm the email arrives.
+The form posts to [Formspree](https://formspree.io) (`https://formspree.io/f/xkjjwkov`), so your email address never appears in the page source. To switch forms, change `FORM_ENDPOINT` in `index.html`. If it's set to `null`, the form runs in demo mode and only shows the success message.

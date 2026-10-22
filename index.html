@@ -850,7 +850,7 @@
    *   1. Add netlify attribute to the <form> tag
    *   2. Netlify handles the rest automatically
    */
-  const FORM_ENDPOINT = null; // Replace with your endpoint URL
+  const FORM_ENDPOINT = 'https://formspree.io/f/xkjjwkov';
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -861,20 +861,18 @@
 
     if (FORM_ENDPOINT) {
       const data = new FormData(form);
+      const fail = () => {
+        btn.disabled = false;
+        btn.textContent = 'Not sent. Try again';
+      };
       fetch(FORM_ENDPOINT, {
         method: 'POST',
         body: data,
         headers: { 'Accept': 'application/json' }
       }).then(r => {
         if (r.ok) showSuccess();
-        else {
-          btn.disabled = false;
-          btn.textContent = 'Send Message';
-        }
-      }).catch(() => {
-        btn.disabled = false;
-        btn.textContent = 'Send Message';
-      });
+        else fail();
+      }).catch(fail);
     } else {
       // Demo mode — shows success animation
       setTimeout(showSuccess, 800);
