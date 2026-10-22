@@ -210,10 +210,15 @@
   }
 
   /* ── TAGLINE: split-flap departures board; "ON" is fixed, the words flip ── */
+  .tagline-band {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--space-md) 0;
+  }
   .board {
-    --cw: clamp(12px, calc((100vw - 140px) / 52), 19px);
+    /* 23 tiles + gaps fill the column, capped so tiles stay legible */
+    --cw: clamp(11px, calc((100vw - 80px) / 23), 24px);
     --ch: calc(var(--cw) * 1.5);
-    margin-top: var(--space-md);
     max-width: 100%;
   }
   .board-row { display: flex; gap: 2px; }
@@ -322,6 +327,7 @@
   /* ── SECTIONS ── */
   section {
     padding-block: var(--space-xl);
+    scroll-margin-top: 4.5rem;   /* clear the sticky nav on #hash loads */
   }
   .section-label {
     font-family: var(--font-display);
@@ -645,15 +651,9 @@
       padding-block: var(--space-sm) var(--space-md);
     }
     .hero-graphic-wrap { order: -1; }
-    /* Tagline sits right under the headline on phones */
-    .hero-copy { display: flex; flex-direction: column; }
-    .hero-copy .board { order: 1; margin-top: var(--space-sm); }
-    .hero-copy .hero-sub { order: 2; }
-    .hero-copy .hero-cta { order: 3; align-self: flex-start; }
     .compass-stage { min-height: 260px; }
     .about-grid { grid-template-columns: 1fr; }
     .audience-grid { grid-template-columns: 1fr; }
-    .board { --cw: min(19px, calc((100vw - 82px) / 24)); }
     .product-section .inner { grid-template-columns: 1fr; }
     .product-shots { order: -1; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -704,10 +704,6 @@
       <h1>Building technology<br>that points <span>true north.</span></h1>
       <p class="hero-sub">Orthogonal North builds software that helps young people navigate the digital world with confidence and integrity, and gives teachers the tools to guide them. The goal: smarter, more empowered, civically minded people.</p>
 
-      <div class="board" role="text" aria-label="Always ON Point. Forever ON Your Side. Focused ON What Matters. Building ON Trust.">
-        <div class="board-row" id="boardRow" aria-hidden="true"></div>
-      </div>
-
       <a href="#projects" class="hero-cta">See Our Work →</a>
     </div>
     <div class="hero-graphic-wrap">
@@ -715,6 +711,13 @@
         <svg class="compass-svg" id="roseSvg" viewBox="0 0 380 380"></svg>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ── TAGLINE ── -->
+<div class="inner tagline-band">
+  <div class="board" role="text" aria-label="Always ON Point. Forever ON Your Side. Focused ON What Matters. Building ON Trust.">
+    <div class="board-row" id="boardRow" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -864,17 +867,6 @@
 </footer>
 
 <script>
-  // Smooth scroll for nav links
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
   // Mobile menu: hamburger toggles the nav links; picking a link or Escape closes it
   const nav = document.querySelector('nav');
   const navToggle = document.getElementById('navToggle');
@@ -884,8 +876,22 @@
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  document.querySelectorAll('#navMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // Smooth scroll for in-page links. Close the menu first so its height is gone
+  // before measuring, then land the section's top just below the sticky nav.
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : document.body;
+      if (!target) return;
+      e.preventDefault();
+      setMenu(false);
+      const top = id ? target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight : 0;
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', id ? '#' + id : location.pathname);
+    });
+  });
 
   /*
    * CONTACT FORM SETUP
@@ -1163,7 +1169,17 @@
 
   let n = 0;
   setLine(0, true);
-  setInterval(() => { n = (n + 1) % lines.length; setLine(n); }, 4500);
+  // Start flipping once the board is in view and the compass intro (~5.8s) is done,
+  // so the two animations never run at the same time
+  const startCycle = () => setInterval(() => { n = (n + 1) % lines.length; setLine(n); }, 4500);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      setTimeout(() => { n = 1; setLine(n); startCycle(); }, Math.max(600, 6000 - performance.now()));
+    }, { threshold: 0.6 });
+    io.observe(row);
+  } else startCycle();
 })();
 </script>
 </body>
