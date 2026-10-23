@@ -2,7 +2,7 @@
  * vector-touches.js — Orthogonal North
  *
  * Two pieces of linear-algebra eye candy, added on top of the existing page:
- *   1. A north-seeking vector field behind the "Who we build for" section (#audience).
+ *   1. A north-seeking vector field behind the "Let's connect" section (#contact).
  *   2. Small touches:
  *      - About card icons become two vectors that swing to 90° on hover/focus/tap,
  *        with a dot-product readout (a·b → 0).
@@ -12,7 +12,7 @@
  * Install: add this line just before </body> in index.html:
  *   <script src="vector-touches.js" defer></script>
  *
- * It only looks for existing elements (#audience, .about-card .icon-wrap,
+ * It only looks for existing elements (#contact, .about-card .icon-wrap,
  * #formSuccess .check-circle) and quietly skips anything it can't find.
  * Colors come from the page's CSS tokens, so light and dark themes both work.
  * Honors prefers-reduced-motion.
@@ -21,11 +21,12 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg';
+  var FIELD_SECTION = 'contact';   // id of the section the vector field sits behind
 
   /* ---------- styles ---------- */
   var css = [
-    '#audience.vt-field-host { position: relative; isolation: isolate; }',
-    '#audience.vt-field-host > .inner { position: relative; z-index: 1; }',
+    '.vt-field-host { position: relative; isolation: isolate; }',
+    '.vt-field-host > .inner { position: relative; z-index: 1; }',
     '.vt-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }',
     '.vt-icon { width: 30px; height: 30px; overflow: visible; }',
     '.vt-dot { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--fg-muted); font-variant-numeric: tabular-nums; margin-top: -0.35rem; transition: color 0.2s; }',
@@ -46,7 +47,7 @@
 
   /* ---------- 1. north-seeking vector field ---------- */
   (function field() {
-    var host = document.getElementById('audience');
+    var host = document.getElementById(FIELD_SECTION);
     if (!host) return;
     host.classList.add('vt-field-host');
     var cv = document.createElement('canvas');
