@@ -156,6 +156,11 @@
     transition: color 0.2s;
   }
   nav a:hover, nav a:focus-visible { color: var(--accent); }
+  nav ul a[aria-current] {
+    color: var(--fg);
+    text-decoration: underline 2px var(--accent);
+    text-underline-offset: 6px;
+  }
   .nav-toggle {
     display: none;
     flex-direction: column;
@@ -900,6 +905,26 @@
       history.replaceState(null, '', id ? '#' + id : location.pathname);
     });
   });
+
+  // Underline the nav link for the section being read. A section counts once its
+  // top passes a line ~30% down the screen, so sections without a link (Who we
+  // build for) stay under the one before them. Nothing is marked in the hero.
+  const spyLinks = [...document.querySelectorAll('#navMenu a[href^="#"]')];
+  const spyTargets = spyLinks.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  let spyQueued = false;
+  function spy() {
+    spyQueued = false;
+    const line = nav.offsetHeight + window.innerHeight * 0.3;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = -1;
+    spyTargets.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) current = i; });
+    if (atBottom) current = spyTargets.length - 1;
+    spyLinks.forEach((a, i) => i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  }
+  const queueSpy = () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } };
+  window.addEventListener('scroll', queueSpy, { passive: true });
+  window.addEventListener('resize', queueSpy);
+  spy();
 
   /*
    * CONTACT FORM SETUP
