@@ -4,8 +4,9 @@
  * Two pieces of linear-algebra eye candy, added on top of the existing page:
  *   1. A north-seeking vector field behind the "Let's connect" section (#contact).
  *   2. Small touches:
- *      - About card icons become two vectors that swing to 90° on hover/focus/tap,
- *        with a dot-product readout (a·b → 0).
+ *      - About card icons become two vectors that swing to 90° on hover/focus/tap
+ *        (on touch screens, also as each card scrolls through the middle of the
+ *        screen), with a dot-product readout (a·b → 0).
  *      - The contact form's "Message sent" check draws itself as two perpendicular
  *        strokes, then a right-angle mark fades in.
  *
@@ -136,6 +137,7 @@
   (function cards() {
     var wraps = document.querySelectorAll('.about-card .icon-wrap');
     var rest = [55, 35, 70];
+    var noHover = window.matchMedia && window.matchMedia('(hover: none)').matches;
     Array.prototype.forEach.call(wraps, function (wrap, idx) {
       var card = wrap.closest('.about-card');
       var start = rest[idx % rest.length];
@@ -177,6 +179,14 @@
       card.addEventListener('focus', function () { to(90); });
       card.addEventListener('blur', function () { card.classList.remove('vt-on'); to(start); });
       card.addEventListener('click', function () { to(card.classList.toggle('vt-on') ? 90 : start); });
+      // No hover on touch screens: swing to 90° while the card passes through the
+      // middle of the screen, and back once it leaves (unless tapped on).
+      if (noHover && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) to(90);
+          else if (!card.classList.contains('vt-on')) to(start);
+        }, { rootMargin: '-35% 0px -35% 0px' }).observe(card);
+      }
       render();
     });
   })();
