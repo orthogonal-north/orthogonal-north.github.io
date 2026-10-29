@@ -646,12 +646,11 @@
     padding-block: var(--space-md);
     margin-top: var(--space-lg);
   }
-  footer .inner {                       /* motto on the left, copyright / place on the right */
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
+  footer .inner {                       /* 2×2 grid: Latin | copyright, translation | place */
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;              /* each row's two lines share a baseline */
+    gap: 0.4rem 2rem;
     font-size: 0.82rem;
     color: var(--fg-muted);
   }
@@ -674,7 +673,11 @@
     letter-spacing: 0.03em;
     opacity: 0.8;
   }
-  .legal { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; text-align: right; }
+  .motto, .legal { display: contents; } /* let their lines sit directly in the grid */
+  .motto [lang] { grid-area: 1 / 1; }
+  .motto-en     { grid-area: 2 / 1; }
+  .legal > :first-child { grid-area: 1 / 2; justify-self: end; }
+  .place        { grid-area: 2 / 2; justify-self: end; }
   .place { display: inline-flex; align-items: center; gap: 0.45rem; }
 
   /* Half moon: first quarter, lit on the right; rocks slowly while a star twinkles */
@@ -690,8 +693,9 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav .inner { column-gap: 0.5rem; }
-    footer .inner { flex-direction: column; align-items: flex-start; }   /* stack again on phones */
-    .legal { align-items: flex-start; text-align: left; }
+    footer .inner { grid-template-columns: 1fr; }   /* stack again on phones */
+    .motto [lang], .motto-en, .legal > :first-child, .place { grid-area: auto; justify-self: start; }
+    .legal > :first-child { margin-top: 0.6rem; }
     .nav-toggle { display: flex; flex-shrink: 0; }
     nav ul {
       display: none;
