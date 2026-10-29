@@ -641,48 +641,39 @@
   }
 
   /* ── FOOTER ── */
-  .motto {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding-top: var(--space-sm);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(1.05rem, 2.4vw, 1.45rem);
-    line-height: 1.3;
-    letter-spacing: 0.02em;
-    color: var(--fg-muted);
-    text-align: center;
-    white-space: nowrap;
-  }
-  .motto::before, .motto::after {     /* hairline rules either side; shrink first on phones */
-    content: "";
-    flex: 0 1 72px;
-    min-width: 12px;
-    height: 1px;
-    background: color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-  @media (max-width: 359px) {
-    .motto { white-space: normal; }
-    .motto::before, .motto::after { display: none; }
-  }
   footer {
     border-top: 1px solid var(--border);
     padding-block: var(--space-md);
-    margin-top: var(--space-md);
+    margin-top: var(--space-lg);
   }
-  footer .inner {
+  footer .inner {                       /* motto / copyright / place, stacked */
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
     font-size: 0.82rem;
     color: var(--fg-muted);
+  }
+  .motto {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1rem;                    /* Cormorant runs small; this matches 0.82rem Work Sans */
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+  }
+  .place { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+  /* Half moon: first quarter, lit on the right; rocks slowly while a star twinkles */
+  .moon { width: 18px; height: 18px; flex-shrink: 0; overflow: visible; }
+  .moon-body { transform-origin: 12px 12px; animation: moon-rock 9s ease-in-out infinite; }
+  .moon-star { transform-origin: 3.2px 4.2px; animation: moon-twinkle 4.5s ease-in-out infinite; }
+  @keyframes moon-rock { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes moon-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 0.9; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .moon-body, .moon-star { animation: none; }
   }
 
   /* ── RESPONSIVE ── */
@@ -917,11 +908,42 @@
 </section>
 
 <!-- ── FOOTER ── -->
-<p class="motto" lang="la" title="Modest in victory, magnanimous in defeat.">Victor modestus, victus magnanimus.</p>
 <footer>
   <div class="inner">
+    <p class="motto" lang="la" title="Modest in victory, magnanimous in defeat.">Victor modestus, victus magnanimus.</p>
     <span>© 2026 Orthogonal North LLC. All rights reserved.</span>
-    <span>Halfmoon, New York</span>
+    <span class="place">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonLit" cx="0.72" cy="0.32" r="0.75">
+            <stop offset="0" style="stop-color: var(--accent-glow)"/>
+            <stop offset="0.55" style="stop-color: var(--accent)"/>
+            <stop offset="1" style="stop-color: var(--accent-deep)"/>
+          </radialGradient>
+          <clipPath id="moonHalf"><rect x="12" y="0" width="12" height="24"/></clipPath>
+        </defs>
+        <g class="moon-body">
+          <!-- dark limb -->
+          <circle cx="12" cy="12" r="8.6" style="fill: color-mix(in srgb, var(--accent) 10%, transparent)" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="0.7"/>
+          <!-- lit half with craters -->
+          <g clip-path="url(#moonHalf)">
+            <circle cx="12" cy="12" r="8.6" fill="url(#moonLit)"/>
+            <circle cx="16.4" cy="8.2" r="1.5" fill="var(--accent-deep)" opacity="0.55"/>
+            <circle cx="16.1" cy="7.9" r="1.5" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="0.35"/>
+            <circle cx="18.2" cy="13.4" r="1" fill="var(--accent-deep)" opacity="0.5"/>
+            <circle cx="14.6" cy="15.8" r="1.8" fill="var(--accent-deep)" opacity="0.45"/>
+            <circle cx="14.3" cy="15.5" r="1.8" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.35"/>
+            <circle cx="13.6" cy="10.6" r="0.6" fill="var(--accent-deep)" opacity="0.6"/>
+            <circle cx="18.6" cy="17.2" r="0.5" fill="var(--accent-deep)" opacity="0.6"/>
+          </g>
+          <!-- terminator -->
+          <line x1="12" y1="3.4" x2="12" y2="20.6" stroke="var(--accent-glow)" stroke-opacity="0.5" stroke-width="0.4"/>
+        </g>
+        <!-- four-point star -->
+        <path class="moon-star" d="M3.2 1.6 L3.75 3.65 L5.8 4.2 L3.75 4.75 L3.2 6.8 L2.65 4.75 L0.6 4.2 L2.65 3.65 Z" fill="var(--accent-glow)"/>
+      </svg>
+      Halfmoon, New York
+    </span>
   </div>
 </footer>
 
