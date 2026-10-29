@@ -646,11 +646,12 @@
     padding-block: var(--space-md);
     margin-top: var(--space-lg);
   }
-  footer .inner {                       /* motto / copyright / place, stacked */
+  footer .inner {                       /* motto on the left, copyright / place on the right */
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
     font-size: 0.82rem;
     color: var(--fg-muted);
   }
@@ -663,7 +664,6 @@
     line-height: 1.3;
     letter-spacing: 0.02em;
     color: var(--fg-muted);
-    margin-bottom: 0.35rem;             /* a little air before the copyright */
   }
   .motto-en {                           /* the translation, quiet underneath */
     display: block;
@@ -674,6 +674,7 @@
     letter-spacing: 0.03em;
     opacity: 0.8;
   }
+  .legal { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; text-align: right; }
   .place { display: inline-flex; align-items: center; gap: 0.45rem; }
 
   /* Half moon: first quarter, lit on the right; rocks slowly while a star twinkles */
@@ -689,6 +690,8 @@
   /* ── RESPONSIVE ── */
   @media (max-width: 768px) {
     nav .inner { column-gap: 0.5rem; }
+    footer .inner { flex-direction: column; align-items: flex-start; }   /* stack again on phones */
+    .legal { align-items: flex-start; text-align: left; }
     .nav-toggle { display: flex; flex-shrink: 0; }
     nav ul {
       display: none;
@@ -921,6 +924,7 @@
 <footer>
   <div class="inner">
     <p class="motto"><span lang="la">Victor modestus, victus magnanimus.</span> <span class="motto-en">Modest in victory, magnanimous in defeat.</span></p>
+    <div class="legal">
     <span>© 2026 Orthogonal North LLC. All rights reserved.</span>
     <span class="place">
       Halfmoon, New York
@@ -954,6 +958,7 @@
         <path class="moon-star" d="M3.2 1.6 L3.75 3.65 L5.8 4.2 L3.75 4.75 L3.2 6.8 L2.65 4.75 L0.6 4.2 L2.65 3.65 Z" fill="var(--accent-glow)"/>
       </svg>
     </span>
+    </div>
   </div>
 </footer>
 
