@@ -663,6 +663,16 @@
     line-height: 1.3;
     letter-spacing: 0.02em;
     color: var(--fg-muted);
+    margin-bottom: 0.35rem;             /* a little air before the copyright */
+  }
+  .motto-en {                           /* the translation, quiet underneath */
+    display: block;
+    font-family: 'Work Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    opacity: 0.8;
   }
   .place { display: inline-flex; align-items: center; gap: 0.45rem; }
 
@@ -910,7 +920,7 @@
 <!-- ── FOOTER ── -->
 <footer>
   <div class="inner">
-    <p class="motto" lang="la" title="Modest in victory, magnanimous in defeat.">Victor modestus, victus magnanimus.</p>
+    <p class="motto"><span lang="la">Victor modestus, victus magnanimus.</span> <span class="motto-en">Modest in victory, magnanimous in defeat.</span></p>
     <span>© 2026 Orthogonal North LLC. All rights reserved.</span>
     <span class="place">
       Halfmoon, New York
