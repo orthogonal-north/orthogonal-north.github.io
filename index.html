@@ -325,8 +325,12 @@
     justify-content: center;
     align-items: center;
     min-height: 340px;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: pan-y;        /* sideways swipes spin it; vertical still scrolls the page */
+    user-select: none;
+    -webkit-user-select: none;
   }
+  .compass-stage.grabbing { cursor: grabbing; }
   .compass-svg { width: min(380px, 100%); height: auto; display: block; overflow: visible; }
   .rose-major-a { fill: var(--accent); }
   .rose-major-b { fill: var(--accent-deep); }
@@ -773,7 +777,7 @@
       <a href="#projects" class="hero-cta">See Our Work →</a>
     </div>
     <div class="hero-graphic-wrap">
-      <div class="compass-stage" id="compassStage" title="Click to replay" role="img" aria-label="A compass rose tilts back and turns 45 degrees; lines rise from north and south to form a right triangle, a vector rises from the center to its peak, and the triangle fades, leaving the vector pointing straight up.">
+      <div class="compass-stage" id="compassStage" title="Drag to spin · click to replay" role="img" aria-label="A compass rose tilts back and turns 45 degrees; lines rise from north and south to form a right triangle, a vector rises from the center to its peak, and the triangle fades, leaving the vector pointing straight up.">
         <svg class="compass-svg" id="roseSvg" viewBox="0 0 380 380"></svg>
       </div>
     </div>
@@ -1132,8 +1136,8 @@
     const tilt = ease(seg(ms, 700, 2700));
     const rise = out(seg(ms, 2500, 3900));
 
-    ph = tilt * 66 * Math.PI / 180;
-    th = tilt * Math.PI / 4;
+    ph = tilt * 66 * Math.PI / 180 + offPh;
+    th = tilt * Math.PI / 4 + offTh;
     k = 0.9 + 0.1 * intro;
     cx = 190; cy = 185 + tilt * 50;
     root.setAttribute('opacity', intro);
@@ -1196,27 +1200,89 @@
   }
 
   const END = 5800;
-  let start = null, raf = null;
-  function frame(now) {
-    if (start === null) start = now;
-    const ms = now - start;
-    render(Math.min(ms, END));
-    if (ms < END) raf = requestAnimationFrame(frame);
-    else stage.classList.add('done');
+  let start = null, raf = null, animating = false, curMs = 0, lastNow = null;
+
+  // Drag to spin: offsets on top of the animated pose. On release the rose
+  // coasts, then a spring (stiffening over ~1.2s) eases it back to rest.
+  const DEG = Math.PI / 180, PH_MIN = 10 * DEG, PH_MAX = 80 * DEG;
+  let offTh = 0, offPh = 0, vTh = 0, vPh = 0;
+  let dragging = false, moved = false, releasedAt = 0, px = 0, py = 0, pt = 0, downX = 0, downY = 0;
+  const baseTilt = () => ease(seg(curMs, 700, 2700));
+  const clampPh = () => {
+    const b = baseTilt() * 66 * DEG;
+    offPh = Math.min(PH_MAX - b, Math.max(Math.min(0, PH_MIN - b), offPh));
+  };
+  const settling = () => Math.abs(offTh) + Math.abs(offPh) + Math.abs(vTh) + Math.abs(vPh) > 1e-3;
+
+  function tick(now) {
+    const dt = lastNow === null ? 0 : Math.min(0.05, (now - lastNow) / 1000);
+    lastNow = now;
+    if (animating) {
+      if (start === null) start = now;
+      curMs = now - start;
+      if (curMs >= END) { curMs = END; animating = false; stage.classList.add('done'); }
+    }
+    if (!dragging && dt > 0) {
+      // Take the shortest way home: whole turns look identical
+      offTh = Math.atan2(Math.sin(offTh), Math.cos(offTh));
+      const ramp = Math.min(1, (now - releasedAt) / 1200);
+      const K = 5 * ramp * ramp, C = 1.2 + 2 * Math.sqrt(K);
+      vTh += (-K * offTh - C * vTh) * dt;
+      vPh += (-K * offPh - C * vPh) * dt;
+      offTh += vTh * dt; offPh += vPh * dt;
+      clampPh();
+      if (!settling()) offTh = offPh = vTh = vPh = 0;
+    }
+    render(curMs);
+    raf = (animating || dragging || settling()) ? requestAnimationFrame(tick) : null;
   }
+  function kick() { if (raf === null) { lastNow = null; raf = requestAnimationFrame(tick); } }
   function play() {
-    cancelAnimationFrame(raf); start = null; stage.classList.remove('done');
-    raf = requestAnimationFrame(frame);
+    start = null; animating = true; stage.classList.remove('done');
+    kick();
   }
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    dragging = true; moved = false;
+    px = downX = e.clientX; py = downY = e.clientY; pt = e.timeStamp;
+    vTh = vPh = 0;
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    stage.classList.add('grabbing');
+    kick();
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    if (!moved && Math.hypot(e.clientX - downX, e.clientY - downY) > 5) moved = true;
+    if (!moved) return;
+    const dx = e.clientX - px, dy = e.clientY - py;
+    const dts = Math.max(0.008, (e.timeStamp - pt) / 1000);
+    const dTh = -dx * 0.012, dPh = dy * 0.005;
+    offTh += dTh; offPh += dPh; clampPh();
+    // Smoothed velocity so a quick flick keeps spinning after release
+    vTh = 0.6 * vTh + 0.4 * (dTh / dts);
+    vPh = 0.6 * vPh + 0.4 * (dPh / dts);
+    px = e.clientX; py = e.clientY; pt = e.timeStamp;
+  });
+  const release = () => {
+    if (!dragging) return;
+    dragging = false; releasedAt = performance.now();
+    stage.classList.remove('grabbing');
+    kick();
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { render(END); stage.classList.add('done'); }
+  if (reduce) { curMs = END; render(END); stage.classList.add('done'); }
   else if ('IntersectionObserver' in window) {
     // Play each time the compass scrolls into view (including on load)
     new IntersectionObserver(entries => {
       if (entries.some(e => e.isIntersecting)) play();
     }, { threshold: 0.5 }).observe(stage);
   } else play();
-  stage.addEventListener('click', play);
+  // A plain click replays; a drag doesn't
+  stage.addEventListener('click', () => { if (!moved) play(); moved = false; });
 })();
 </script>
 
