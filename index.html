@@ -777,7 +777,7 @@
       <a href="#projects" class="hero-cta">See Our Work →</a>
     </div>
     <div class="hero-graphic-wrap">
-      <div class="compass-stage" id="compassStage" title="Drag to spin · click to replay" role="img" aria-label="A compass rose tilts back and turns 45 degrees; lines rise from north and south to form a right triangle, a vector rises from the center to its peak, and the triangle fades, leaving the vector pointing straight up.">
+      <div class="compass-stage" id="compassStage" title="Drag to spin" role="img" aria-label="A compass rose tilts back and turns 45 degrees; lines rise from north and south to form a right triangle, a vector rises from the center to its peak, and the triangle fades, leaving the vector pointing straight up.">
         <svg class="compass-svg" id="roseSvg" viewBox="0 0 380 380"></svg>
       </div>
     </div>
@@ -1276,13 +1276,13 @@
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { curMs = END; render(END); stage.classList.add('done'); }
   else if ('IntersectionObserver' in window) {
-    // Play each time the compass scrolls into view (including on load)
-    new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) play();
-    }, { threshold: 0.5 }).observe(stage);
+    // Play once, the first time the compass is in view; after that it only
+    // responds to being spun.
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); play(); }
+    }, { threshold: 0.5 });
+    io.observe(stage);
   } else play();
-  // A plain click replays; a drag doesn't
-  stage.addEventListener('click', () => { if (!moved) play(); moved = false; });
 })();
 </script>
 
